@@ -28,7 +28,7 @@
   --bg-tint: #f5eefa;
   --surface: #ffffff;
   --surface-2: #ffffff;
-  --nav-bg: rgba(255,250,240,.92);
+  --nav-bg: #fffaf0;
   --border: #e8dfd0;
   --border-soft: #f0e9dc;
 
@@ -81,7 +81,7 @@
   --bg-tint: #21142b;
   --surface: #2a1b36;
   --surface-2: #163039;
-  --nav-bg: rgba(26,16,34,.92);
+  --nav-bg: #1a1022;
   --border: #46335a;
   --border-soft: #35264a;
 
@@ -153,7 +153,7 @@ img { max-width: 100%; }
 .topbar .container { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .topbar a { color: var(--gold-soft); text-decoration: none; }
 .topbar a:hover { color: #fff; }
-nav.main { position: sticky; top: 0; z-index: 200; background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+nav.main { position: sticky; top: 0; z-index: 200; background: var(--nav-bg); border-bottom: 1px solid var(--border); }
 nav.main .container { display: flex; align-items: center; justify-content: flex-start; height: 66px; }
 nav.main .brand { font-family: var(--font-sans); font-weight: 700; font-size: 1.1rem; letter-spacing: -.035em; color: var(--text); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
 nav.main .brand span { color: var(--gold-text); }
@@ -414,7 +414,6 @@ footer .bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 22px; 
   border: 1px solid rgba(166,206,57,.45);
   border-left: 3px solid #A6CE39;
   border-radius: 12px; text-decoration: none;
-  backdrop-filter: blur(6px);
   transition: background .25s var(--ease-out), border-color .25s var(--ease-out), transform .25s var(--ease-out);
 }
 .orcid-badge:hover { background: rgba(166,206,57,.14); border-color: #A6CE39; transform: translateY(-2px); }
@@ -1287,7 +1286,7 @@ footer a.credit-l:hover { color: #fff; }
   .hero-photo img { animation: mpPhoto .9s var(--ease-out) .15s both; }
   .hero-photo::after { -webkit-mask: conic-gradient(from 200deg, #000 var(--sweep), transparent 0); mask: conic-gradient(from 200deg, #000 var(--sweep), transparent 0); animation: mpSweep 1.1s var(--ease-out) .55s both; }
   @keyframes mpRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  @keyframes mpWord { from { opacity: 0; transform: translateY(.45em); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes mpWord { from { opacity: 0; transform: translateY(.45em); } to { opacity: 1; transform: none; } }
   @keyframes mpPhoto { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
   @keyframes mpSweep { from { --sweep: 0deg; } to { --sweep: 360deg; } }
 
