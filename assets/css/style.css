@@ -1290,33 +1290,9 @@ footer a.credit-l:hover { color: #fff; }
   @keyframes mpPhoto { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
   @keyframes mpSweep { from { --sweep: 0deg; } to { --sweep: 360deg; } }
 
-  /* 2. Hero light: slow drifting light. Paused off screen. */
-  .hero::before {
-    content: ""; position: absolute; inset: -30%; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(38% 30% at 30% 40%, rgba(201,166,230,.16), transparent 70%),
-      radial-gradient(30% 24% at 70% 65%, rgba(242,165,22,.10), transparent 70%),
-      radial-gradient(26% 20% at 55% 20%, rgba(255,255,255,.07), transparent 70%);
-    animation: mpLagoon 26s ease-in-out infinite alternate;
-  }
-  .hero.is-off::before { animation-play-state: paused; }
-  @keyframes mpLagoon {
-    0%   { transform: translate3d(-4%, -2%, 0) scale(1); }
-    50%  { transform: translate3d(5%, 3%, 0) scale(1.08); }
-    100% { transform: translate3d(-2%, 5%, 0) scale(1.02); }
-  }
-
-  /* 3. Card spotlight (desktop pointer only; JS adds .spot). */
-  @media (hover: hover) and (pointer: fine) {
-    .spot { background-image: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242,165,22,.11), transparent 62%); background-size: 0 0; background-repeat: no-repeat; }
-    .spot:hover { background-size: 100% 100%; }
-    [data-theme="dark"] .spot { background-image: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(201,166,230,.10), transparent 62%); }
-  }
-
   /* 4. AI tools light up one by one after the title types. */
-  .ai-tools .chip { transition: box-shadow .4s var(--ease-out), border-color .4s, transform .4s var(--ease-out); }
-  .ai-tools .chip.lit { border-color: var(--text-strong); box-shadow: 0 0 0 3px rgba(91,52,119,.14), 0 6px 18px rgba(91,52,119,.18); transform: translateY(-2px); }
-  [data-theme="dark"] .ai-tools .chip.lit { box-shadow: 0 0 0 3px rgba(201,166,230,.18), 0 6px 18px rgba(0,0,0,.4); }
+  .ai-tools .chip { transition: border-color .4s, transform .4s var(--ease-out); }
+  .ai-tools .chip.lit { border-color: var(--text-strong); transform: translateY(-2px); }
   .typed-caret { animation: mpBlink .9s steps(1) infinite; }
   @keyframes mpBlink { 50% { opacity: 0; } }
 
@@ -1367,9 +1343,6 @@ footer a.credit-l:hover { color: #fff; }
 [data-theme="dark"] .hero .btn-gold { background: var(--gold); color: var(--ink); }
 [data-theme="dark"] .hero .btn-ghost { border-color: rgba(255,255,255,.55); color: #fff; }
 .hero a:focus-visible { outline-color: var(--navy); }
-@media (prefers-reduced-motion: no-preference) {
-  .hero::before { background: radial-gradient(34% 28% at 72% 40%, rgba(242,165,22,.12), transparent 70%), radial-gradient(30% 24% at 30% 70%, rgba(91,52,119,.08), transparent 70%); }
-}
 
 /* Taped photo with a red-pen score stamp. */
 .hero-photo { rotate: 2deg; }

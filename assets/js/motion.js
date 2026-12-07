@@ -1,5 +1,5 @@
 /* Ruzba keepsake: motion upgrades. Loaded with defer after site.js.
-   Hero word split, hero light pause, card spotlight, AI typing line.
+   Hero word rise and AI typing line. No blur or glow effects.
    Does nothing when the visitor prefers reduced motion. */
 (function () {
   "use strict";
@@ -27,27 +27,6 @@
       };
       h1.setAttribute("aria-label", h1.textContent.replace(/\s+/g, " ").trim());
       split(h1);
-    }
-
-    /* 2. Pause the hero light when the hero is off screen. */
-    var hero = document.querySelector(".hero");
-    if (hero && "IntersectionObserver" in window) {
-      var heroIo = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { hero.classList.toggle("is-off", !e.isIntersecting); });
-      });
-      heroIo.observe(hero);
-    }
-
-    /* 3. Card spotlight follows the pointer (desktop only). */
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      document.querySelectorAll(".card, .res, .contact-photo").forEach(function (el) {
-        el.classList.add("spot");
-        el.addEventListener("pointermove", function (ev) {
-          var r = el.getBoundingClientRect();
-          el.style.setProperty("--mx", (ev.clientX - r.left) + "px");
-          el.style.setProperty("--my", (ev.clientY - r.top) + "px");
-        });
-      });
     }
 
     /* 4. AI title types once, then the tool chips light up in turn. */
